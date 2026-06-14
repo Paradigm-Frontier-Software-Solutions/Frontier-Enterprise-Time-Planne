@@ -1,0 +1,11 @@
+bin/
+obj/
+artifacts/
+TestResults/
+.dotnet/
+.dotnet-home/
+.nuget-packages/
+dotnet-install.ps1
+*.user
+*.suo
+*.db

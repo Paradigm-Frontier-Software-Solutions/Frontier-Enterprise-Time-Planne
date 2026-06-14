@@ -1,0 +1,38 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EnterpriseTimePlanner.Core", "src\EnterpriseTimePlanner.Core\EnterpriseTimePlanner.Core.csproj", "{8CDB08BF-A32B-4EE2-8879-978DB79B9420}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EnterpriseTimePlanner.Infrastructure", "src\EnterpriseTimePlanner.Infrastructure\EnterpriseTimePlanner.Infrastructure.csproj", "{1EEED3DD-4C31-473E-BD7B-D203950565D1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EnterpriseTimePlanner.App", "src\EnterpriseTimePlanner.App\EnterpriseTimePlanner.App.csproj", "{EF38B090-B7C3-4C23-B71A-7F81DB9664E6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EnterpriseTimePlanner.Tests", "tests\EnterpriseTimePlanner.Tests\EnterpriseTimePlanner.Tests.csproj", "{A25CAEC2-D99B-41A8-BBE3-82F22FFCA655}"
+EndProject
+Project("{930C7802-8A8C-48F9-8165-68863BCCD9DD}") = "EnterpriseTimePlanner.Installer", "installer\EnterpriseTimePlanner.Installer.wixproj", "{F9947867-9108-4FA6-A05D-F5852E484BAC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8CDB08BF-A32B-4EE2-8879-978DB79B9420}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8CDB08BF-A32B-4EE2-8879-978DB79B9420}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8CDB08BF-A32B-4EE2-8879-978DB79B9420}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8CDB08BF-A32B-4EE2-8879-978DB79B9420}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1EEED3DD-4C31-473E-BD7B-D203950565D1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1EEED3DD-4C31-473E-BD7B-D203950565D1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1EEED3DD-4C31-473E-BD7B-D203950565D1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1EEED3DD-4C31-473E-BD7B-D203950565D1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EF38B090-B7C3-4C23-B71A-7F81DB9664E6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EF38B090-B7C3-4C23-B71A-7F81DB9664E6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EF38B090-B7C3-4C23-B71A-7F81DB9664E6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EF38B090-B7C3-4C23-B71A-7F81DB9664E6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A25CAEC2-D99B-41A8-BBE3-82F22FFCA655}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A25CAEC2-D99B-41A8-BBE3-82F22FFCA655}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A25CAEC2-D99B-41A8-BBE3-82F22FFCA655}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A25CAEC2-D99B-41A8-BBE3-82F22FFCA655}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

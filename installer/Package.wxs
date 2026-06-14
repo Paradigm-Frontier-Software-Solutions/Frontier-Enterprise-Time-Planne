@@ -1,0 +1,35 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Enterprise Time Planner"
+           Manufacturer="Enterprise Time Planner"
+           Version="1.1.0"
+           UpgradeCode="7D595142-A37D-4A2C-A645-20549C40A05E"
+           Scope="perMachine">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Enterprise Time Planner is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="INSTALLFOLDER" Name="Enterprise Time Planner">
+        <Files Include="$(var.PublishDir)\**" />
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="Enterprise Time Planner">
+        <Component Id="ApplicationShortcut" Guid="5A8958E7-0FA4-4E44-80A4-C92B062376AB">
+          <Shortcut Id="StartMenuShortcut"
+                    Name="Enterprise Time Planner"
+                    Description="Enterprise scheduling and approval"
+                    Target="[INSTALLFOLDER]EnterpriseTimePlanner.exe"
+                    WorkingDirectory="INSTALLFOLDER" />
+          <RemoveFolder Id="RemoveApplicationProgramsFolder" Directory="ApplicationProgramsFolder" On="uninstall" />
+          <RegistryValue Root="HKLM"
+                         Key="Software\Enterprise Time Planner"
+                         Name="Installed"
+                         Type="integer"
+                         Value="1"
+                         KeyPath="yes" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+  </Package>
+</Wix>

@@ -1,0 +1,403 @@
+<Window x:Class="EnterpriseTimePlanner.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Enterprise Time Planner"
+        Width="1280" Height="820" MinWidth="1040" MinHeight="680"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BackgroundBrush}">
+    <Window.Resources>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="18" />
+            <Setter Property="Margin" Value="6" />
+        </Style>
+        <Style x:Key="SecondaryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="#E2E8F0" />
+            <Setter Property="Foreground" Value="#0F172A" />
+        </Style>
+        <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="#B91C1C" />
+        </Style>
+        <Style x:Key="Metric" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="30" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="#0F172A" />
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#0F172A" Padding="22,14">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Left">
+                    <TextBlock Text="Enterprise Time Planner" Foreground="White"
+                               FontWeight="Bold" FontSize="22" />
+                    <TextBlock Text="Offline scheduling, approval, and reporting"
+                               Foreground="#94A3B8" FontSize="12" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Working as" Foreground="#CBD5E1" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <ComboBox ItemsSource="{Binding Users}" SelectedItem="{Binding CurrentUser}"
+                              DisplayMemberPath="DisplayName" Width="220" />
+                    <Button Content="Refresh" Command="{Binding RefreshCommand}"
+                            Style="{StaticResource SecondaryButton}" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <TabControl Grid.Row="1" Margin="14" Background="Transparent" BorderThickness="0">
+            <TabItem Header="Dashboard">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="8">
+                        <UniformGrid Columns="4">
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="Pending" Foreground="#64748B" />
+                                    <TextBlock Text="{Binding PendingCount}" Style="{StaticResource Metric}" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="Approved" Foreground="#64748B" />
+                                    <TextBlock Text="{Binding ApprovedCount}" Style="{StaticResource Metric}" Foreground="#047857" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="Rejected" Foreground="#64748B" />
+                                    <TextBlock Text="{Binding RejectedCount}" Style="{StaticResource Metric}" Foreground="#B91C1C" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="Approved hours" Foreground="#64748B" />
+                                    <TextBlock Text="{Binding ApprovedHours, StringFormat={}{0:0.##}}" Style="{StaticResource Metric}" />
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Approved Hours by Category" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,14" />
+                                <ItemsControl ItemsSource="{Binding CategoryChart}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="0,5">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="170" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="75" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                                                <ProgressBar Grid.Column="1" Height="18" Maximum="100"
+                                                             Value="{Binding Percentage}" Foreground="#2563EB" />
+                                                <TextBlock Grid.Column="2" Text="{Binding Hours, StringFormat={}{0:0.##} h}"
+                                                           HorizontalAlignment="Right" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <TextBlock Text="Charts populate as requests are approved."
+                                           Foreground="#64748B" Margin="0,12,0,0" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="New Request">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid Margin="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="3*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Activity request" FontSize="20" FontWeight="SemiBold" />
+                                <TextBlock Text="Title" Margin="4,14,4,0" />
+                                <TextBox Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Text="Category" Margin="4,8,4,0" />
+                                <ComboBox ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}"
+                                          DisplayMemberPath="Name" />
+                                <TextBlock Text="Description" Margin="4,8,4,0" />
+                                <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"
+                                         Height="140" AcceptsReturn="True" TextWrapping="Wrap"
+                                         VerticalScrollBarVisibility="Auto" />
+                                <Button Content="Submit for Approval" Command="{Binding SubmitCommand}"
+                                        HorizontalAlignment="Left" Margin="4,18,4,4" />
+                                <TextBlock Text="Conflicting active blocks are rejected before submission."
+                                           Foreground="#64748B" TextWrapping="Wrap" Margin="4" />
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="1" Style="{StaticResource Card}">
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Top">
+                                    <TextBlock Text="Time blocks" FontSize="20" FontWeight="SemiBold" />
+                                    <TextBlock Text="Add one or more blocks. Times are interpreted in local time."
+                                               Foreground="#64748B" Margin="0,4,0,12" />
+                                </StackPanel>
+                                <Button DockPanel.Dock="Bottom" Content="+ Add Time Block"
+                                        Command="{Binding AddBlockCommand}" HorizontalAlignment="Left" />
+                                <ItemsControl ItemsSource="{Binding NewBlocks}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6"
+                                                    Padding="10" Margin="0,0,0,8">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="110" />
+                                                        <ColumnDefinition Width="110" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <StackPanel>
+                                                        <TextBlock Text="Date" />
+                                                        <DatePicker SelectedDate="{Binding Date}" Margin="4" />
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="1">
+                                                        <TextBlock Text="Start" />
+                                                        <TextBox Text="{Binding StartTime}" />
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="2">
+                                                        <TextBlock Text="End" />
+                                                        <TextBox Text="{Binding EndTime}" />
+                                                    </StackPanel>
+                                                    <Button Grid.Column="3" Content="Remove"
+                                                            Command="{Binding DataContext.RemoveBlockCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                            CommandParameter="{Binding}" Style="{StaticResource DangerButton}"
+                                                            VerticalAlignment="Bottom" />
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </DockPanel>
+                        </Border>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Approvals">
+                <Grid Margin="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="3*" />
+                        <ColumnDefinition Width="2*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Top" Text="Routed approval queue"
+                                       FontSize="20" FontWeight="SemiBold" Margin="0,0,0,12" />
+                            <DataGrid ItemsSource="{Binding ApprovalQueue}" SelectedItem="{Binding SelectedRequest}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="*" />
+                                    <DataGridTextColumn Header="Requester" Binding="{Binding Requester.DisplayName}" Width="140" />
+                                    <DataGridTextColumn Header="Category" Binding="{Binding Category.Name}" Width="130" />
+                                    <DataGridTextColumn Header="Hours" Binding="{Binding TotalHours, StringFormat={}{0:0.##}}" Width="70" />
+                                    <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="100" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="Decision" FontSize="20" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding SelectedRequest.Title, TargetNullValue=Select a pending request}"
+                                       FontSize="16" FontWeight="SemiBold" Margin="0,14,0,4" />
+                            <TextBlock Text="{Binding SelectedRequest.Description}" TextWrapping="Wrap"
+                                       Foreground="#475569" MinHeight="70" />
+                            <TextBlock Text="Comment" Margin="0,10,0,0" />
+                            <TextBox Text="{Binding DecisionComment, UpdateSourceTrigger=PropertyChanged}"
+                                     Height="90" AcceptsReturn="True" TextWrapping="Wrap" />
+                            <TextBlock Text="Override actions require a comment and administrator role."
+                                       Foreground="#64748B" TextWrapping="Wrap" Margin="4" />
+                            <WrapPanel Margin="0,8,0,0">
+                                <Button Content="Approve" Command="{Binding ApproveCommand}" />
+                                <Button Content="Reject" Command="{Binding RejectCommand}"
+                                        Style="{StaticResource DangerButton}" />
+                                <Button Content="Approve Override" Command="{Binding ApproveOverrideCommand}"
+                                        Background="#7C3AED" />
+                                <Button Content="Reject Override" Command="{Binding RejectOverrideCommand}"
+                                        Background="#9F1239" />
+                            </WrapPanel>
+                            <Border Background="#F8FAFC" CornerRadius="6" Padding="10" Margin="4,14,4,4">
+                                <TextBlock Text="Approved or rejected rows are terminal and locked against further changes."
+                                           TextWrapping="Wrap" Foreground="#334155" />
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Weekly Calendar">
+                <DockPanel Margin="8">
+                    <Border DockPanel.Dock="Top" Style="{StaticResource Card}">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                                <Button Content="Previous" Command="{Binding PreviousWeekCommand}"
+                                        Style="{StaticResource SecondaryButton}" />
+                                <Button Content="Next" Command="{Binding NextWeekCommand}"
+                                        Style="{StaticResource SecondaryButton}" />
+                            </StackPanel>
+                            <TextBlock Text="{Binding WeekLabel}" FontSize="20" FontWeight="SemiBold"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </DockPanel>
+                    </Border>
+                    <ItemsControl ItemsSource="{Binding WeekDays}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="7" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Card}" Padding="8">
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Top" Text="{Binding Label}" TextAlignment="Center"
+                                                   FontWeight="SemiBold" FontSize="14" Margin="0,0,0,8" />
+                                        <ItemsControl ItemsSource="{Binding Entries}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Background="#EFF6FF" CornerRadius="4" Padding="6" Margin="0,0,0,5">
+                                                        <StackPanel>
+                                                            <TextBlock Text="{Binding Time}" FontWeight="Bold" FontSize="11" />
+                                                            <TextBlock Text="{Binding Title}" TextWrapping="Wrap" />
+                                                            <TextBlock Text="{Binding Category}" Foreground="#475569" FontSize="11" />
+                                                            <TextBlock Text="{Binding Status}" Foreground="#1D4ED8" FontSize="10" />
+                                                        </StackPanel>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="All Requests">
+                <Border Style="{StaticResource Card}" Margin="8">
+                    <DataGrid ItemsSource="{Binding Requests}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="55" />
+                            <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="*" />
+                            <DataGridTextColumn Header="Requester" Binding="{Binding Requester.DisplayName}" Width="150" />
+                            <DataGridTextColumn Header="Category" Binding="{Binding Category.Name}" Width="140" />
+                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="130" />
+                            <DataGridTextColumn Header="Hours" Binding="{Binding TotalHours, StringFormat={}{0:0.##}}" Width="70" />
+                            <DataGridCheckBoxColumn Header="Locked" Binding="{Binding IsLocked}" Width="65" />
+                            <DataGridTextColumn Header="Updated" Binding="{Binding UpdatedUtc, StringFormat={}{0:g}}" Width="140" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+            </TabItem>
+
+            <TabItem Header="Audit Trail">
+                <Border Style="{StaticResource Card}" Margin="8">
+                    <DataGrid ItemsSource="{Binding AuditEntries}" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="When" Binding="{Binding OccurredUtc, StringFormat={}{0:g}}" Width="150" />
+                            <DataGridTextColumn Header="Request" Binding="{Binding ActivityRequest.Title}" Width="*" />
+                            <DataGridTextColumn Header="Actor" Binding="{Binding Actor.DisplayName}" Width="160" />
+                            <DataGridTextColumn Header="Action" Binding="{Binding Action}" Width="140" />
+                            <DataGridTextColumn Header="Details" Binding="{Binding Details}" Width="2*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+            </TabItem>
+
+            <TabItem Header="Reports">
+                <Border Style="{StaticResource Card}" Margin="8">
+                    <StackPanel Width="560" HorizontalAlignment="Left">
+                        <TextBlock Text="Export Reports" FontSize="22" FontWeight="SemiBold" />
+                        <TextBlock Text="Export the current local request dataset, including each time block and decision information."
+                                   TextWrapping="Wrap" Foreground="#475569" Margin="0,8,0,20" />
+                        <WrapPanel>
+                            <Button Content="Export Excel (.xlsx)" Command="{Binding ExportExcelCommand}" />
+                            <Button Content="Export PDF" Command="{Binding ExportPdfCommand}" Background="#B91C1C" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+            </TabItem>
+
+            <TabItem Header="Administration">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="8">
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Users and Roles" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,12" />
+                                <DataGrid ItemsSource="{Binding Users}" IsReadOnly="False">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Name" Binding="{Binding DisplayName}" IsReadOnly="True" Width="*" />
+                                        <DataGridTextColumn Header="Email" Binding="{Binding Email}" IsReadOnly="True" Width="*" />
+                                        <DataGridTemplateColumn Header="Role" Width="180">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <ComboBox ItemsSource="{Binding DataContext.Roles, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                              SelectedItem="{Binding Role}" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                        <DataGridTemplateColumn Header="" Width="90">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Button Content="Save"
+                                                            Command="{Binding DataContext.SaveRoleCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                            CommandParameter="{Binding}" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Category Approval Routing" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,12" />
+                                <DataGrid ItemsSource="{Binding Categories}" IsReadOnly="False">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Category" Binding="{Binding Name}" IsReadOnly="True" Width="*" />
+                                        <DataGridTextColumn Header="Color" Binding="{Binding ColorHex}" IsReadOnly="True" Width="120" />
+                                        <DataGridTemplateColumn Header="Assigned approver" Width="260">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <ComboBox ItemsSource="{Binding DataContext.Users, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                              SelectedValuePath="Id" DisplayMemberPath="DisplayName"
+                                                              SelectedValue="{Binding ApproverId}" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                        <DataGridTemplateColumn Header="" Width="90">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Button Content="Save"
+                                                            Command="{Binding DataContext.SaveRoutingCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                            CommandParameter="{Binding}" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Text="Administration changes require the selected user to have the Administrator role."
+                                   Foreground="#64748B" Margin="12,2" />
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+
+        <Border Grid.Row="2" Background="White" BorderBrush="#E2E8F0" BorderThickness="0,1,0,0" Padding="14,8">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Text="SQLite offline database" Foreground="#64748B" />
+                <TextBlock Text="{Binding StatusMessage}" Foreground="#334155" />
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

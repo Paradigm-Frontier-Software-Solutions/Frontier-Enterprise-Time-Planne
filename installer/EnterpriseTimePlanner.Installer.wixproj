@@ -1,0 +1,15 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+  <PropertyGroup>
+    <OutputName>EnterpriseTimePlanner-Setup</OutputName>
+    <OutputType>Package</OutputType>
+    <Platform>x64</Platform>
+    <SuppressValidation>true</SuppressValidation>
+    <PublishDir>$(MSBuildThisFileDirectory)..\artifacts\publish\</PublishDir>
+    <DefineConstants>PublishDir=$(PublishDir)</DefineConstants>
+  </PropertyGroup>
+  <Target Name="PublishApplication" BeforeTargets="Compile">
+    <MSBuild Projects="$(MSBuildThisFileDirectory)..\src\EnterpriseTimePlanner.App\EnterpriseTimePlanner.App.csproj"
+             Targets="Publish"
+             Properties="Configuration=Release;RuntimeIdentifier=win-x64;SelfContained=true;PublishDir=$(PublishDir)" />
+  </Target>
+</Project>

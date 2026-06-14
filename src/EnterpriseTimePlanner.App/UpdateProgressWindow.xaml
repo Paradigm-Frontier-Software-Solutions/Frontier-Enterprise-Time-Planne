@@ -1,0 +1,17 @@
+<Window x:Class="EnterpriseTimePlanner.App.UpdateProgressWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Updating Enterprise Time Planner"
+        Width="460" Height="180"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        Background="#F1F5F9">
+    <Border Margin="18" Padding="20" Background="White" CornerRadius="8">
+        <StackPanel>
+            <TextBlock Text="Downloading update" FontSize="18" FontWeight="SemiBold" />
+            <TextBlock x:Name="StatusText" Text="Preparing download..." Foreground="#64748B" Margin="0,7,0,14" />
+            <ProgressBar x:Name="DownloadProgress" Height="18" Minimum="0" Maximum="100" />
+        </StackPanel>
+    </Border>
+</Window>

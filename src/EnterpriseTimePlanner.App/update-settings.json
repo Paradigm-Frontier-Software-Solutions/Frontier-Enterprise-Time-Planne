@@ -1,0 +1,8 @@
+{
+  "enabled": false,
+  "sourceType": "Folder",
+  "source": "\\\\fileserver\\software\\EnterpriseTimePlanner\\releases",
+  "githubRepositoryUrl": "https://github.com/your-organization/enterprise-time-planner",
+  "includePrereleases": false,
+  "channel": "win"
+}
